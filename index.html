@@ -264,15 +264,30 @@
   .t-biz{ font-family:var(--mono); font-size:.66rem; color:var(--slate-d); }
 
   /* ════════════════ CTA (formation video) ════════════════ */
-  #cta{ padding:11rem 4rem; text-align:center; position:relative; overflow:hidden; }
-  #cta-vid{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.5; z-index:0; }
+  #cta{ padding:11rem 4rem; text-align:center; position:relative; overflow:hidden; background:#04060e; }
+  /* static, blurred formation behind the spinning one — fills any gap the rotation exposes */
+  .cta-fill{ position:absolute; inset:0; z-index:0; pointer-events:none;
+    background:#04060e url('images/formation.jpg') center/cover no-repeat;
+    transform:scale(1.25); filter:blur(26px) brightness(.55) saturate(1.05); }
+  #cta-vid{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.72; z-index:0;
+    transform-origin:50% 50%; will-change:transform; animation:ctaSpin 105s linear infinite; }
   #cta .vgrade{ position:absolute; inset:0; z-index:1; pointer-events:none;
-    background:radial-gradient(ellipse 60% 60% at 50% 50%, rgba(2,6,14,.35), rgba(2,6,14,.86)); }
+    background:radial-gradient(ellipse 60% 60% at 50% 50%, rgba(2,6,14,.28), rgba(2,6,14,.86)); }
   .cta-inner{ position:relative; z-index:2; }
   .cta-h{ font-family:var(--disp); font-weight:700; font-size:clamp(2.6rem,7vw,5.2rem); line-height:.96; letter-spacing:-.035em; margin-bottom:1.4rem; }
   .cta-p{ color:#c7d6ea; font-size:1.05rem; line-height:1.75; max-width:500px; margin:0 auto 2.6rem; }
   .cta-chips{ display:flex; justify-content:center; gap:.7rem; flex-wrap:wrap; margin-top:2rem; }
-  .chip{ font-family:var(--mono); font-size:.66rem; letter-spacing:.06em; color:var(--slate); padding:.35rem .85rem; border:1px solid var(--glass-b); border-radius:2rem; background:rgba(2,6,14,.4); }
+  .chip{ font-family:var(--mono); font-size:.66rem; letter-spacing:.06em; color:var(--slate); padding:.35rem .85rem; border:1px solid var(--glass-b); border-radius:2rem; background:rgba(2,6,14,.4); transition:border-color .3s, color .3s; }
+  #cta .chip:hover{ border-color:var(--gold); color:var(--gold-lt); }
+  /* slow gold halo behind the headline */
+  #cta::before{ content:''; position:absolute; left:50%; top:46%; width:120vw; height:120vw; max-width:1100px; max-height:1100px;
+    transform:translate(-50%,-50%); z-index:1; pointer-events:none;
+    background:radial-gradient(circle, rgba(245,185,66,.12), rgba(245,185,66,.04) 38%, transparent 64%);
+    animation:ctaHalo 9s ease-in-out infinite; }
+  #cta .cta-h .g-gold{ background:linear-gradient(110deg,var(--gold) 0%,var(--gold-lt) 26%,#fff6df 44%,var(--gold-lt) 62%,var(--gold) 82%,#e08a2b 100%);
+    background-size:280% 100%; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+    animation:goldSweep 5.5s ease-in-out infinite; }
+  #cta .btn-p{ animation:ctaPulse 3.4s ease-in-out infinite; }
 
   /* ════════════════ FOOTER ════════════════ */
   footer{ padding:2.4rem 4rem; border-top:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; gap:1.4rem; flex-wrap:wrap; background:var(--bg); position:relative; z-index:10; }
@@ -286,6 +301,10 @@
   @keyframes fadeUp{ from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:none} }
   @keyframes marq{ from{transform:translateX(0)} to{transform:translateX(-50%)} }
   @keyframes eq{ 0%,100%{height:5px} 50%{height:14px} }
+  @keyframes goldSweep{ 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+  @keyframes ctaPulse{ 0%,100%{box-shadow:0 0 30px rgba(245,185,66,.28)} 50%{box-shadow:0 0 52px rgba(245,185,66,.55)} }
+  @keyframes ctaHalo{ 0%,100%{opacity:.55; transform:translate(-50%,-50%) scale(1)} 50%{opacity:1; transform:translate(-50%,-50%) scale(1.12)} }
+  @keyframes ctaSpin{ from{transform:scale(1.7) rotate(0deg)} to{transform:scale(1.7) rotate(360deg)} }
 
   /* ════════════════ RESPONSIVE ════════════════ */
   @media(max-width:980px){
@@ -514,6 +533,7 @@
 
   <!-- CTA -->
   <section id="cta">
+    <div class="cta-fill"></div>
     <video id="cta-vid" muted loop playsinline preload="none" poster="images/formation.jpg"></video>
     <div class="vgrade"></div>
     <div class="wrap"><div class="cta-inner">
